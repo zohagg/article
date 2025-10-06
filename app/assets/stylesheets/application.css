@@ -1,7 +1,4 @@
-/* =========================================
-   GLOBAL STYLES — Elegant Minimal Theme
-   Colors: #EDA35A (accent), #44444E, #000, #fff, #eee
-========================================= */
+
 
 body {
   font-family: "Segoe UI", sans-serif;
@@ -52,8 +49,6 @@ nav .user-info {
   margin-right: 20px;
 }
 
-/* ================= CONTAINER ================= */
-/* ================= LOGIN CARD STYLING ================= */
 
 .auth-page {
   display: flex;
@@ -140,7 +135,6 @@ nav .user-info {
   box-sizing: border-box;
 }
 
-/* ========== Auth Links (Styled Buttons) ========== */
 
 .auth-links {
   margin-top: 25px;
@@ -170,7 +164,7 @@ nav .user-info {
   padding-top: 70px;
 }
 
-/* ================= ARTICLE CARDS ================= */
+/*ARTICLE CARDS */
 
 .card {
   background: #fff;
@@ -180,20 +174,20 @@ nav .user-info {
   display: flex;
   flex-direction: column;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  min-height: 350px; /* ensures uniform height */
+  min-height: 350px;
 }
 
 .card-img-top {
   width: 100%;
-  height: 180px; /* fixed height for uniformity */
+  height: 180px;
   object-fit: cover;
-  background-color: #e2e8f0; /* placeholder color if no image */
+  background-color: #e2e8f0; 
   display: block;
 }
 
 .card-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
   max-width: 900px;
   margin: 40px auto;
@@ -217,7 +211,7 @@ nav .user-info {
 .card-no-image {
   width: 100%;
   height: 180px;
-  background-color: #e2e8f0; /* same as placeholder */
+  background-color: #e2e8f0; 
 }
 
 .card-body {
@@ -260,13 +254,10 @@ nav .user-info {
   gap: 10px;
 }
 
-/* articles.css */
-/* Basic form styling for articles (no box) */
 
-/* Container for all cards */
 .card-container {
   display: flex;
-  flex-direction: column; /* one card per row */
+  flex-direction: column; 
   gap: 20px;
   max-width: 900px;
   margin: 20px auto;
@@ -275,13 +266,13 @@ nav .user-info {
 
 .card {
   display: flex;
-  flex-direction: row; /* horizontal layout */
+  flex-direction: row; 
   background: #fff;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  min-height: 200px; /* fixed card height */
+  min-height: 200px; 
 }
 
 .card:hover {
@@ -289,25 +280,24 @@ nav .user-info {
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
 }
 
-/* Image full height of card */
+
 .card-img-top,
 .card-no-image {
-  width: 220px; /* fixed width */
-  height: 230px; /* full height of card */
+  width: 220px; 
+  height: 230px; 
   object-fit: cover;
   flex-shrink: 0;
 }
 
-/* Card body content */
 .card-body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* push actions to bottom */
+  justify-content: space-between; 
   padding: 15px 20px;
 }
 
-/* Title and text */
+
 .card-title {
   font-size: 1.2rem;
   margin-bottom: 5px;
@@ -322,28 +312,28 @@ nav .user-info {
   text-overflow: ellipsis;
 }
 
-/* Actions as links at bottom */
+
 .card-actions {
   display: flex;
-  gap: 10px; /* space between links */
+  gap: 10px; 
   flex-wrap: wrap;
   font-size: 0.9rem;
 }
 
-/* ================= ARTICLE LINK COLORS ================= */
+*/
 
-/* Article title link */
+
 .card-title a {
-  color: #44444e; /* dark neutral gray to match theme */
+  color: #44444e; 
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .card-title a:hover {
-  color: #eda35a; /* your golden accent */
+  color: #eda35a; 
 }
 
-/* Comment, Edit, Delete links (inside card-actions) */
+
 .card-actions a {
   color: #44444e;
   text-decoration: underline;
@@ -355,7 +345,6 @@ nav .user-info {
   text-decoration: none;
 }
 
-/* Delete submit button (make it match links) */
 .card-actions input[type="submit"] {
   background: none;
   border: none;
@@ -384,7 +373,6 @@ nav .user-info {
   position: relative;
 }
 
-/* Add pipe after each link except the last one */
 .card-actions a:not(:last-child)::after,
 .card-actions input[type="submit"]:not(:last-child)::after {
   content: "|";
@@ -392,7 +380,7 @@ nav .user-info {
   margin-left: 8px;
 }
 
-/* ================= NEW ARTICLE FORM ================= */
+/*NEW ARTICLE FORM*/
 
 .page-heading {
   text-align: center;
@@ -403,7 +391,7 @@ nav .user-info {
   letter-spacing: 0.5px;
 }
 
-/* Form wrapper (like a card) */
+
 .article-form-wrapper {
   background: #fff;
   max-width: 1000px;
@@ -414,12 +402,12 @@ nav .user-info {
   animation: fadeIn 0.5s ease-in-out;
 }
 
-/* Each input group */
+
 .form-group {
   margin-bottom: 1.5rem;
 }
 
-/* Labels */
+
 .article-form label {
   display: block;
   font-weight: 600;
@@ -428,7 +416,6 @@ nav .user-info {
   font-size: 1rem;
 }
 
-/* Inputs and textareas */
 .article-form input[type="text"],
 .article-form input[type="file"],
 .article-form .trix-editor-visible {
@@ -442,7 +429,7 @@ nav .user-info {
   background-color: #f9fafb;
 }
 
-/* Focus effect */
+
 .article-form input[type="text"]:focus,
 .article-form input[type="file"]:focus,
 .article-form .trix-editor-visible:focus {
@@ -452,7 +439,7 @@ nav .user-info {
   background-color: #fff;
 }
 
-/* Trix editor style */
+
 .trix-editor-visible {
   min-height: 200px;
   margin-top: 0.5rem;
@@ -478,7 +465,7 @@ nav .user-info {
   transform: translateY(-2px);
 }
 
-/* Fade animation (reuse from auth card) */
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -489,7 +476,7 @@ nav .user-info {
     transform: translateY(0);
   }
 }
-/* ================= ARTICLE SHOW PAGE ================= */
+/*  ARTICLE SHOW PAGE */
 
 .article-show {
   max-width: 850px;
@@ -514,7 +501,7 @@ nav .user-info {
   margin-bottom: 20px;
 }
 
-/* IMAGE — smaller + centered */
+/* IMAGE */
 .article-image {
   width: 80%;
   max-height: 300px;
@@ -532,7 +519,7 @@ nav .user-info {
   margin-bottom: 30px;
 }
 
-/* ========== LINK BUTTONS (Grey, Minimal) ========== */
+/* LINK BUTTONS */
 .link-btn {
   color: #252527;
   background: none;
@@ -545,7 +532,7 @@ nav .user-info {
 }
 
 .link-btn:hover {
-  color: #6b7280; /* soft grey on hover */
+  color: #6b7280; 
   text-decoration: none;
 }
 
@@ -555,7 +542,7 @@ nav .user-info {
   margin-bottom: 35px;
 }
 
-/* ========== COMMENTS ========== */
+/*COMMENTS  */
 .comments-section {
   border-top: 1px solid #eee;
   padding-top: 25px;
@@ -598,7 +585,7 @@ nav .user-info {
   margin-bottom: 10px;
 }
 
-/* ========== COMMENT FORM ========== */
+/* COMMENT FORM  */
 .add-comment-heading {
   margin-top: 25px;
   margin-bottom: 10px;
@@ -623,7 +610,6 @@ nav .user-info {
   box-shadow: 0 0 4px rgba(100, 100, 100, 0.3);
 }
 
-/* Submit styled as link */
 .submit-link {
   display: inline-block;
   background: none;
@@ -664,7 +650,7 @@ nav .user-info {
   letter-spacing: 0.5px;
 }
 
-/* ================= AUTH ERROR & NOTICE BOXES ================= */
+/* AUTH ERROR & NOTICE BOXES*/
 .auth-error-box,
 .auth-notice-box {
   background-color: #f8d7da;
@@ -672,11 +658,11 @@ nav .user-info {
   border: 1px solid #f5c6cb;
   border-radius: 8px;
   padding: 10px 15px;
-  margin: 0 auto 20px; /* centers the box */
+  margin: 0 auto 20px; 
   text-align: left;
   font-size: 0.9rem;
   animation: fadeIn 0.4s ease-in-out;
-  width: 80%; /* 👈 reduces width (you can adjust to 80%, 70% etc.) */
+  width: 80%; 
 }
 
 .auth-error-box ul {
