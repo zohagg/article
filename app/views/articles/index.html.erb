@@ -1,0 +1,32 @@
+<h2 class="page-heading">All Articles</h2>
+
+
+<div class="card-container">
+  <% @articles.each do |article| %>
+    <div class="card">
+      <% if article.image.attached? %>
+        <%= image_tag article.image, class: "card-img-top" %>
+      <% else %>
+        <div class="card-no-image"></div>
+      <% end %>
+
+      <div class="card-body">
+        <div>
+          <h5 class="card-title"><%= link_to article.title, article_path(article) %></h5>
+          <p class="article-meta">by <%= article.user.email %></p>
+          <p class="card-text"><%= truncate(strip_tags(article.content.to_s), length: 100) %></p>
+        </div>
+
+        <div class="card-actions">
+          <%= link_to "Comment", article_path(article) %>
+          <% if article.user == current_user %>
+            <%= link_to "Edit", edit_article_path(article) %>
+            <%= form_with model: article, method: :delete, class: "delete-form", local: true do %>
+              <%= submit_tag "Delete" %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

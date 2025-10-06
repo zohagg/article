@@ -1,0 +1,25 @@
+<%= form_with(model: article, local: true, html: { multipart: true }) do |f| %>
+
+  <div >
+    <%= form.label :title %><br>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :content %><br>
+    <%= form.rich_text_area :content %> 
+  </div>
+
+
+
+  <div>
+
+  <%= form.label :image %>
+  <%= form.file_field :image %>
+
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

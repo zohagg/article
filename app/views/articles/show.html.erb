@@ -1,0 +1,60 @@
+<div class="article-show">
+  <!-- ARTICLE HEADER -->
+  <h1 class="article-title"><%= @article.title %></h1>
+  <p class="article-meta">
+    By <%= @article.user.try(:name) || @article.user.email %> |
+    <%= @article.created_at.strftime("%B %d, %Y") %>
+  </p>
+
+  <!-- ARTICLE IMAGE -->
+  <% if @article.image.attached? %>
+    <%= image_tag @article.image, class: "article-image" %>
+  <% end %>
+
+  <!-- ARTICLE CONTENT -->
+  <div class="article-content">
+    <%= @article.content %>
+  </div>
+
+  <!-- EDIT/DELETE LINKS -->
+  <% if @article.user == current_user %>
+    <div class="article-actions">
+      <%= link_to "Edit", edit_article_path(@article), class: "link-btn" %>
+      <%= link_to "Delete", article_path(@article), method: :delete, data: { confirm: "Are you sure?" }, class: "link-btn" %>
+    </div>
+  <% end %>
+
+  <!-- COMMENTS SECTION -->
+  <div class="comments-section">
+    <h3>Comments</h3>
+
+    <% if @article.comments.any? %>
+      <% @article.comments.each do |comment| %>
+        <div class="comment-card">
+          <strong class="comment-author"><%= comment.user.try(:name) || comment.user.email %></strong>
+          <p class="comment-text"><%= comment.content %></p>
+          <% if comment.user == current_user %>
+            <%= link_to "Delete", article_comment_path(@article, comment), method: :delete, data: { confirm: "Are you sure?" }, class: "comment-delete link-btn" %>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="no-comments">No comments yet. Be the first to comment!</p>
+    <% end %>
+
+    <!-- ADD COMMENT FORM -->
+    <% if user_signed_in? %>
+      <h4 class="add-comment-heading">Add a Comment:</h4>
+      <%= form_with(model: [@article, Comment.new], local: true, html: { class: "comment-form" }) do |f| %>
+        <%= f.text_area :content, rows: 3, placeholder: "Write your comment here..." %>
+        <%= f.submit "Post Comment", class: "link-btn submit-link" %>
+      <% end %>
+    <% else %>
+  <p class="login-prompt">
+    <%= link_to "Log in", new_user_session_path, class: "auth-link-inline" %> or
+    <%= link_to "Sign up", new_user_registration_path, class: "auth-link-inline" %>
+    to add a comment.
+  </p>
+<% end %>
+  </div>
+</div>

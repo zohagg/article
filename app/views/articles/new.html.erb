@@ -1,0 +1,26 @@
+<h1 class="page-heading">Create a New Article</h1>
+
+<div class="article-form-wrapper">
+  <%= form_with(model: @article, local: true, html: { class: "article-form", multipart: true }) do |form| %>
+
+    <div class="form-group">
+      <%= form.label :title %>
+      <%= form.text_field :title, placeholder: "Enter a catchy title..." %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :image %>
+      <%= form.file_field :image %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :content %>
+      <%= form.rich_text_area :content, class: "trix-editor-visible", placeholder: "Write your article content here..." %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Create Article", class: "btn-submit" %>
+    </div>
+
+  <% end %>
+</div>
